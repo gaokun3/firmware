@@ -1,6 +1,8 @@
 # Local Firmware
 
-This directory contains the device firmware files for Huawei MateBook E Go (Gaokun3 / SC8280XP), verified against [`SHA256SUMS`](SHA256SUMS) and installed under `/usr/lib/firmware/` during `image` assembly.
+**English** · [简体中文](README.zh-CN.md)
+
+This directory contains the device firmware files for Huawei MateBook E Go (Gaokun3 / SC8280XP), verified against [`SHA256SUMS`](SHA256SUMS) and installed under `/usr/lib/firmware/` by the native firmware package. Generic overrides use the `updates/` subdirectory.
 
 ## Included Files
 
@@ -11,8 +13,8 @@ This directory contains the device firmware files for Huawei MateBook E Go (Gaok
 - `qcom/sc8280xp/HUAWEI/gaokun3/{qcadsp,qccdsp,qcslpi,qcvss}8280.mbn`: ADSP, CDSP, SLPI, and Iris/Venus firmware (Huawei Windows driver package)
 - `qcom/sc8280xp/HUAWEI/gaokun3/audioreach-tplg.bin` + `SC8280XP-HUAWEI-GAOKUN3-tplg.bin`: AudioReach topology with 4-channel capture and USB-C DisplayPort (`DISPLAY_PORT_RX_0/1`) playback enabled (`audioreach-topology`)
 - `qcom/sc8280xp/HUAWEI/gaokun3/{adspr,adspua,battmgr,cdspr}.jsn`: `pd-mapper` service maps (Huawei Windows driver package)
-- `fingerpr.mbn`, `gaokun3-goodix-cfg.bin`: Fingerprint QSEE TA and Goodix GDIX5125 config template (Huawei Windows driver package; path configured via `board/fingerprint/gaokun3-fpcmd.conf`)
+- `fingerpr.mbn`, `gaokun3-goodix-cfg.bin`: Fingerprint QSEE TA and Goodix GDIX5125 config template (Huawei Windows driver package; paths set on the kernel command line)
 
 ## Excluded
 
-Sensor VFS files (`hexagonrpcd-root`) live under [`board/sensors/`](../board/sensors/). Android-only userspace components (face unlock and denoise NPU models, micarray beamformer weights, and Android soundfx `.so`) are excluded.
+Sensor VFS configuration lives in [packages](https://github.com/gaokun3/packages/tree/main/files/gaokun3-sensors). RSCS.bin lives under [companion](../companion/). Android-only userspace components (face unlock and denoise NPU models, micarray beamformer weights, and Android soundfx `.so`) are excluded.
