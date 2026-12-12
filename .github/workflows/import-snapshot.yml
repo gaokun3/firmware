@@ -1,0 +1,29 @@
+name: Verify and import firmware snapshot
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import-snapshot.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Import only the verified source files
+        env:
+          SOURCE: e92c63b237c6b11487277d0062c3907303dc21a8
+        run: |
+          set -euo pipefail
+          test ! -e firmware
+          test ! -e companion
+          test ! -e VERSION
+          git fetch --no-tags --depth=1 https://github.com/gaokun3/build.git "$SOURCE"
+          test "$(git rev-parse FETCH_HEAD)" = "$SOURCE"
+          git restore --source="$SOURCE" --staged --worktree -- README.md VERSION firmware companion
+          (cd firmware && sha256sum --strict -c SHA256SUMS)
+          (cd companion && sha256sum --strict -c SHA256SUMS)
+          git diff --exit-code --cached "$SOURCE" -- README.md VERSION firmware companion
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Import Gaokun3 firmware and DSP data from gaokun3/build@$SOURCE"
+          git push origin HEAD:main
