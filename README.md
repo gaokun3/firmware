@@ -1,2 +1,3 @@
-# firmware
-Firmware and DSP companion data for Huawei MateBook E Go (Gaokun3 / SC8280XP)
+# Gaokun3 firmware source
+
+Independent firmware snapshot for MateBook E Go packaging. Firmware and companion data are byte-for-byte taken from gaokun3/build at 304d99587ae46edc9b4218b2cd7716cb7ea555dc. See firmware/README.md for provenance and SHA256SUMS for integrity. The firmware includes redistributable Linux firmware and vendor binaries extracted from Huawei Windows drivers; the precise redistribution terms of the latter have not been independently verified. Do not infer a new license from this repository. Package releases must retain upstream notices and provenance. This branch is independent of image builds; bump the firmware package version when changing it.
